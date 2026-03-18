@@ -1,0 +1,461 @@
+{% include 'job_provider_header.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        min-height: 100vh;
+    }
+
+    .upload-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .page-header h1 i {
+        color: #f6ad55;
+    }
+
+    .page-header p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    .upload-card {
+        background: white;
+        border-radius: 24px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(246, 173, 85, 0.1);
+        animation: slideUp 0.7s ease;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .alert-custom {
+        border-radius: 12px;
+        border: none;
+        padding: 18px 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .alert-success {
+        background: #dcfce7;
+        color: #10b981;
+        border-left: 4px solid #10b981;
+    }
+
+    .alert-success::before {
+        content: '\f058';
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        font-size: 1.2rem;
+    }
+
+    .alert-danger {
+        background: #fee2e2;
+        color: #ef4444;
+        border-left: 4px solid #ef4444;
+    }
+
+    .alert-danger::before {
+        content: '\f06a';
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        font-size: 1.2rem;
+    }
+
+    .upload-form {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+        color: #2d3748;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-group label i {
+        color: #f6ad55;
+        font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+        outline: none;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #f6ad55;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(246, 173, 85, 0.1);
+    }
+
+    .form-group input:hover,
+    .form-group textarea:hover {
+        border-color: #cbd5e0;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+        color: white;
+        border: none;
+        padding: 1.1rem 2rem;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(246, 173, 85, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px rgba(246, 173, 85, 0.4);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    .helper-text {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .helper-text i {
+        color: #f6ad55;
+    }
+
+    .form-section {
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-title i {
+        color: #f6ad55;
+    }
+
+    @media (max-width: 768px) {
+        .upload-container {
+            padding: 2rem 1rem;
+        }
+
+        .upload-card {
+            padding: 2rem 1.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="upload-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>
+            <i class="fas fa-upload"></i>
+            Post New Job
+        </h1>
+        <p>Create and publish a new job opportunity on SkillConnect</p>
+    </div>
+
+    <!-- Upload Card -->
+    <div class="upload-card">
+        <!-- Show messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-custom alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="upload-form">
+            {% csrf_token %}
+
+            <!-- Basic Information Section -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    Basic Information
+                </div>
+
+                <div class="form-group">
+                    <label for="title">
+                        <i class="fas fa-briefcase"></i>
+                        Job Title
+                    </label>
+                    <input
+                            type="text"
+                            name="title"
+                            id="title"
+                            placeholder="e.g., Digital Marketing Manager"
+                            required
+                    >
+                    <div class="helper-text">
+                        <i class="fas fa-lightbulb"></i>
+                        Enter a clear and descriptive job title
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">
+                        <i class="fas fa-align-left"></i>
+                        Job Description
+                    </label>
+                    <textarea
+                            name="description"
+                            id="description"
+                            placeholder="Describe the job responsibilities, requirements, and what makes this opportunity great..."
+                            required
+                    ></textarea>
+                    <div class="helper-text">
+                        <i class="fas fa-lightbulb"></i>
+                        Provide detailed information about the role
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Details Section -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-clipboard-list"></i>
+                    Job Details
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Location
+                        </label>
+                        <input
+                                type="text"
+                                name="location"
+                                id="location"
+                                placeholder="e.g., Mumbai, Maharashtra"
+                                required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salary">
+                            <i class="fas fa-rupee-sign"></i>
+                            Salary
+                        </label>
+                        <input
+                                type="text"
+                                name="salary"
+                                id="salary"
+                                placeholder="Enter salary amount"
+                                required
+                        >
+                        <div class="helper-text">
+                            <i class="fas fa-lightbulb"></i>
+                            Enter amount in rupees (numbers only, will be auto-formatted)
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="eligibility">
+                        <i class="fas fa-user-check"></i>
+                        Eligibility Criteria
+                    </label>
+                    <input
+                            type="text"
+                            name="eligibility"
+                            id="eligibility"
+                            placeholder="e.g., Bachelor's degree, 2+ years experience"
+                            required
+                    >
+                    <div class="helper-text">
+                        <i class="fas fa-lightbulb"></i>
+                        Specify education, skills, or experience required
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="deadline">
+                        <i class="fas fa-calendar-times"></i>
+                        Application Deadline
+                    </label>
+                    <input
+                            type="date"
+                            name="deadline"
+                            id="deadline"
+                            required
+                    >
+                    <div class="helper-text">
+                        <i class="fas fa-info-circle"></i>
+                        Last date for candidates to apply
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i>
+                Publish Job
+            </button>
+        </form>
+    </div>
+</div>
+<script>
+    // Disable past dates in the deadline field
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById("deadline").setAttribute('min', today);
+
+    // Salary field - strict number formatting
+    const salaryField = document.getElementById('salary');
+
+    salaryField.addEventListener('input', function(e) {
+        // Remove all non-numeric characters except the first ₹ symbol
+        let value = this.value.replace(/[^\d₹]/g, '');
+
+        // Ensure only one ₹ at the start
+        if (value.includes('₹')) {
+            value = '₹' + value.replace(/₹/g, '');
+        }
+
+        this.value = value;
+    });
+
+    // Format on blur to add thousand separators
+    salaryField.addEventListener('blur', function() {
+        let value = this.value.replace(/[^\d]/g, '');
+
+        if (value) {
+            // Add thousand separators in Indian format
+            value = parseInt(value).toLocaleString('en-IN');
+            this.value = '₹' + value;
+        }
+
+        // Visual feedback
+        if (this.value.trim() === '' || this.value === '₹') {
+            this.style.borderColor = '#fc8181';
+        } else {
+            this.style.borderColor = '#f6ad55';
+        }
+    });
+
+    // Remove formatting on focus for easier editing
+    salaryField.addEventListener('focus', function() {
+        let value = this.value.replace(/[^\d]/g, '');
+        this.value = value;
+        this.style.borderColor = '#f6ad55';
+    });
+
+    // Add character counter for description
+    const descriptionField = document.getElementById('description');
+    if (descriptionField) {
+        descriptionField.addEventListener('input', function() {
+            const length = this.value.length;
+            if (length > 50) {
+                this.style.borderColor = '#f6ad55';
+            }
+        });
+    }
+</script>
+
+
+{% include 'public_footer.html' %}

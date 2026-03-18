@@ -1,0 +1,531 @@
+{% include 'admin_header.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+        color: white;
+        padding: 30px 35px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 20px rgba(246, 173, 85, 0.3);
+    }
+
+    .page-header h2 {
+        margin: 0;
+        font-weight: 800;
+        font-size: 2rem;
+    }
+
+    .page-header p {
+        margin: 8px 0 0 0;
+        opacity: 0.95;
+        font-size: 1.05rem;
+    }
+
+    .filter-bar {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        position: relative;
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 12px 45px 12px 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        outline: none;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .search-box input:focus {
+        border-color: #f6ad55;
+        box-shadow: 0 0 0 4px rgba(246, 173, 85, 0.1);
+    }
+
+    .search-box i {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        font-size: 1.1rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border-left: 5px solid #f6ad55;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card h6 {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-card .stat-value {
+        color: #2d3748;
+        font-size: 2.5rem;
+        font-weight: 800;
+    }
+
+    .stat-card .stat-icon {
+        float: right;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #f6ad55, #ed8936);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+    }
+
+    .jobs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        gap: 25px;
+    }
+
+    .job-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        position: relative;
+    }
+
+    .job-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 40px rgba(246, 173, 85, 0.2);
+        border-color: #f6ad55;
+    }
+
+    .job-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #f6ad55, #ed8936);
+    }
+
+    .card-header-section {
+        padding: 25px 25px 20px;
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .job-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #2d3748;
+        margin-bottom: 8px;
+        line-height: 1.3;
+    }
+
+    .company-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .company-logo {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, #f6ad55, #ed8936);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+
+    .company-details h6 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin: 0;
+    }
+
+    .company-details p {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .status-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-active {
+        background: #dcfce7;
+        color: #10b981;
+    }
+
+    .status-closed {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+
+    .card-body-section {
+        padding: 20px 25px;
+    }
+
+    .job-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .detail-item:hover {
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+    }
+
+    .detail-icon {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, #f6ad55, #ed8936);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+    }
+
+    .detail-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .detail-label {
+        font-size: 0.7rem;
+        color: #94a3b8;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+    }
+
+    .detail-value {
+        color: #2d3748;
+        font-weight: 700;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .eligibility-box {
+        padding: 15px;
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        border-radius: 10px;
+        border-left: 3px solid #f6ad55;
+        margin-top: 15px;
+    }
+
+    .eligibility-label {
+        font-size: 0.75rem;
+        color: #94a3b8;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .eligibility-text {
+        color: #475569;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .card-footer-section {
+        padding: 18px 25px;
+        background: #f8f9fa;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .deadline-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #64748b;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .deadline-info i {
+        color: #f6ad55;
+    }
+
+    .delete-btn {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+    }
+
+    .delete-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        grid-column: 1 / -1;
+    }
+
+    .empty-state i {
+        font-size: 5rem;
+        color: #cbd5e0;
+        margin-bottom: 25px;
+    }
+
+    .empty-state h5 {
+        color: #2d3748;
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        font-size: 1.05rem;
+    }
+
+    @media (max-width: 768px) {
+        .jobs-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .job-details {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-box {
+            width: 100%;
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .job-card {
+        animation: fadeInUp 0.5s ease forwards;
+    }
+
+    .job-card:nth-child(2) { animation-delay: 0.1s; }
+    .job-card:nth-child(3) { animation-delay: 0.2s; }
+    .job-card:nth-child(4) { animation-delay: 0.3s; }
+</style>
+
+<main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h2><i class="fas fa-briefcase"></i> Job Listings Management</h2>
+        <p>View and manage all job postings on the SkillConnect platform</p>
+    </div>
+
+
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by title, company, location..." onkeyup="filterCards()">
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+
+    <!-- Jobs Grid -->
+    <div class="jobs-grid" id="jobsGrid">
+        {% for job in jobs %}
+        <div class="job-card" data-search="{{ job.title|lower }} {{ job.provider.name|lower }} {{ job.provider.organization_name|lower }} {{ job.location|lower }}">
+            <span class="status-badge status-{{ job.status }}">
+                <i class="fas fa-circle"></i> {{ job.status|title }}
+            </span>
+
+            <div class="card-header-section">
+                <div class="job-title">{{ job.title }}</div>
+                <div class="company-info">
+                    <div class="company-logo">
+                        {{ job.provider.organization_name|first|upper }}
+                    </div>
+                    <div class="company-details">
+                        <h6>{{ job.provider.organization_name }}</h6>
+                        <p>{{ job.provider.name }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body-section">
+                <div class="job-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="detail-content">
+                            <div class="detail-label">Location</div>
+                            <div class="detail-value">{{ job.location }}</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="detail-content">
+                            <div class="detail-label">Salary</div>
+                            <div class="detail-value">₹{{ job.salary }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="eligibility-box">
+                    <div class="eligibility-label">
+                        <i class="fas fa-user-check"></i> Eligibility
+                    </div>
+                    <div class="eligibility-text">{{ job.eligibility }}</div>
+                </div>
+            </div>
+
+            <div class="card-footer-section">
+                <div class="deadline-info">
+                    <i class="fas fa-calendar-times"></i>
+                    Deadline: {{ job.deadline|date:"M d, Y" }}
+                </div>
+                <a href="{% url 'admin_delete_job' job.id %}" 
+                   class="delete-btn"
+                   onclick="return confirm('Are you sure you want to delete this job posting?');">
+                    <i class="fas fa-trash-alt"></i> Delete
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-briefcase"></i>
+            <h5>No Jobs Available</h5>
+            <p>There are currently no job postings to display.</p>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<script>
+    function filterCards() {
+        const input = document.getElementById('searchInput');
+        const filter = input.value.toLowerCase();
+        const cards = document.querySelectorAll('.job-card');
+
+        cards.forEach(card => {
+            const searchText = card.dataset.search;
+            if (searchText.includes(filter)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

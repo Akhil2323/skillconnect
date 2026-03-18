@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillConnect - Connect Skills, Create Opportunities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #ffffff;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 0 0 40px 40px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #f6ad55;
+            background: rgba(246, 173, 85, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced Dropdown Styles */
+        .dropdown {
+    position: relative;
+}
+
+
+        .dropdown-btn {
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.8rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(246, 173, 85, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dropdown-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(246, 173, 85, 0.4);
+        }
+
+        .dropdown-btn::after {
+            content: '▼';
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+       .dropdown:hover .dropdown-btn::after {
+    transform: rotate(180deg);
+}
+
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    min-width: 250px;
+    border-radius: 16px;
+    margin-top: 1rem;
+    overflow: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;   /* ⭐ IMPORTANT */
+
+    transform: translateY(-10px);
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    z-index: 1001;
+    border: 1px solid rgba(246, 173, 85, 0.1);
+}
+
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+
+        /* Add arrow to dropdown */
+        .dropdown-content::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 16px;
+            height: 16px;
+            background: white;
+            transform: rotate(45deg);
+            border-top: 1px solid rgba(246, 173, 85, 0.1);
+            border-left: 1px solid rgba(246, 173, 85, 0.1);
+        }
+
+        .dropdown-header {
+            padding: 1.2rem 1.5rem;
+            background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+            border-bottom: 1px solid rgba(246, 173, 85, 0.1);
+        }
+
+        .dropdown-header h4 {
+            color: #2d3748;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .dropdown-item {
+            padding: 1.2rem 1.5rem;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dropdown-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #ed8936;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-text h4 {
+            color: #2d3748;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .dropdown-text p {
+            color: #718096;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+        }
+
+        .dropdown-item:hover .dropdown-icon {
+            background: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(255,255,255,0.2);
+        }
+
+        .dropdown-item:hover .dropdown-text h4 {
+            color: white;
+        }
+
+        .dropdown-item:hover .dropdown-text p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Add ripple effect */
+        .dropdown-item::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .dropdown-item:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .login-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #f6ad55;
+            padding: 0.65rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            color: white;
+            border-color: #ed8936;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(246, 173, 85, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(246, 173, 85, 0.4);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(246, 173, 85, 0.5);
+        }
+
+        .cta-secondary {
+            background: white;
+            color: #ed8936;
+            border: 2px solid #f6ad55;
+        }
+
+        .cta-secondary:hover {
+            background: #2d3748;
+            color: white;
+            border-color: #2d3748;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+
+        .about-content h2 {
+            font-size: 2.8rem;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: #4a5568;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-features {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #fef5e7;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .about-feature:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-feature-icon {
+            font-size: 2rem;
+            min-width: 50px;
+        }
+
+        .about-feature h4 {
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #f6ad55;
+            box-shadow: 0 15px 40px rgba(246, 173, 85, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            padding: 5rem 2rem;
+            color: white;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            border-radius: 2px;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            color: #e2e8f0;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .how-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .step-card {
+            background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(246, 173, 85, 0.4);
+        }
+
+        .step-card h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .step-card p {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #f6ad55;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .footer-section p {
+            line-height: 1.9;
+            color: #cbd5e0;
+            font-size: 0.95rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #a0aec0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero-container,
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content h2 {
+                font-size: 2rem;
+            }
+
+            header {
+                border-radius: 0 0 30px 30px;
+            }
+
+          .dropdown-content {
+    margin-top: 0.5rem;   /* reduce gap */
+}
+
+            .dropdown-content::before {
+                right: 50%;
+                transform: translateX(50%) rotate(45deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">SkillConnect</a>
+            <ul class="nav-links">
+                <li><a href="/" class="login-btn">Home</a></li>
+                <li><a href="#about" class="login-btn">About</a></li>
+                <li><a href="/login" class="login-btn">Login</a></li>
+                <li class="dropdown">
+                    <button class="dropdown-btn">Register</button>
+                    <div class="dropdown-content">
+                        <div class="dropdown-header">
+                            <h4>Choose Your Role</h4>
+                        </div>
+                        <a href="/job_provider_register" class="dropdown-item">
+                            <div class="dropdown-item-content">
+                                <div class="dropdown-icon">💼</div>
+                                <div class="dropdown-text">
+                                    <h4>Job Provider</h4>
+                                    <p>Post jobs and find talent</p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="/educator_register" class="dropdown-item">
+                            <div class="dropdown-item-content">
+                                <div class="dropdown-icon">👨‍🏫</div>
+                                <div class="dropdown-text">
+                                    <h4>Educator</h4>
+                                    <p>Host live learning sessions</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Connect <span>Skills</span>, Create <span>Opportunities</span></h1>
+                <p>Your unified platform for discovering part-time jobs and peer-to-peer education. Find flexible work opportunities, share your expertise, and learn from a verified community.</p>
+            </div>
+            <div class="hero-image">
+                <img src="./static/image_1/photo1.jpg" alt="Team collaboration">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="./static/image_1/photo2.jpg" alt="Professional meeting">
+            </div>
+            <div class="about-content">
+                <h2>About SkillConnect</h2>
+                <p>SkillConnect bridges the gap between opportunity seekers and opportunity providers. We serve students, homemakers, freelancers, and retired individuals seeking flexible part-time work while simultaneously enabling peer-to-peer education through live sessions.</p>
+                <p>Built with Python Django and Flutter, our platform emphasizes community-driven growth with verified users, transparent reviews, and real-time opportunities.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🎯</div>
+                        <div>
+                            <h4>Dual Purpose Platform</h4>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✓</div>
+                        <div>
+                            <h4>Verified Community</h4>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">📍</div>
+                        <div>
+                            <h4>Location-Based Matching</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <h2 class="section-title">What We Offer</h2>
+            <p class="section-subtitle">Everything you need in one unified platform</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Part-Time Jobs</h3>
+                    <p>Discover flexible job opportunities based on your location, skills, and availability. Perfect for students, homemakers, and freelancers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Live Learning Sessions</h3>
+                    <p>Join peer-to-peer education sessions via Google Meet integration. Learn languages, tech skills, arts, and more from community experts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Verified Community</h3>
+                    <p>Connect with trusted job providers and educators. Our transparent review system ensures quality and reliability for everyone.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Location-Based</h3>
+                    <p>Find opportunities near you with our smart location filtering. Work and learn in your local community.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Teach & Earn</h3>
+                    <p>Share your expertise by hosting live classes. Set your schedule, upload Google Meet links, and earn while teaching.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-Time Updates</h3>
+                    <p>Stay updated with instant notifications for new jobs, class schedules, and applications. Never miss an opportunity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="how-container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Get started in four simple steps</p>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Create Your Profile</h3>
+                    <p>Register as a job seeker, provider, learner, or educator. Set up your profile with skills and preferences.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Browse & Connect</h3>
+                    <p>Search for part-time jobs or live learning sessions filtered by location, skills, and schedule.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Apply & Join</h3>
+                    <p>Apply for jobs or register for classes. Connect via the platform and start your journey.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Share Feedback</h3>
+                    <p>Rate your experience and help build a trusted community with transparent reviews.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SkillConnect</h3>
+                    <p>Connecting individuals to part-time job opportunities and enabling peer-to-peer education through a verified, community-driven platform. Built for students, homemakers, freelancers, and professionals.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>For Job Seekers</h3>
+                    <p>Find flexible part-time opportunities that match your skills, location, and availability. Browse verified job listings, apply directly through the platform, and track your applications in real-time.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>For Learners</h3>
+                    <p>Access live learning sessions in languages, tech, arts, and more. Join Google Meet classes, learn from peers and experts, and leave feedback to help the community grow.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: support@skillconnect.com<br>
+                    Phone: +91 1234567890<br>
+                    Address: Mumbai, Maharashtra, India<br>
+                    Available: Mon-Fri, 9AM-6PM IST</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SkillConnect. All rights reserved. Empowering communities through skills and opportunities.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

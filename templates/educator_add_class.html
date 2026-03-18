@@ -1,0 +1,729 @@
+{% include 'educator_header.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        min-height: 100vh;
+    }
+
+    .classes-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .page-header h1 i {
+        color: #14b8a6;
+    }
+
+    .page-header p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    /* Add Class Form Card */
+    .form-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        margin-bottom: 3rem;
+        animation: fadeInUp 0.7s ease;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .form-card:hover {
+        border-color: #14b8a6;
+        box-shadow: 0 8px 30px rgba(20, 184, 166, 0.15);
+    }
+
+    .form-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 2rem;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .form-title i {
+        color: #14b8a6;
+    }
+
+    .alert-success {
+        background: #dcfce7;
+        color: #10b981;
+        border: none;
+        border-left: 4px solid #10b981;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .alert-success::before {
+        content: '\f058';
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        font-size: 1.2rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+        color: #2d3748;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-group label i {
+        color: #14b8a6;
+        font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+        outline: none;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #14b8a6;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .submit-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px rgba(20, 184, 166, 0.4);
+    }
+
+    /* Classes List Section */
+    .classes-section {
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 2rem;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .section-title i {
+        color: #14b8a6;
+    }
+
+    .classes-grid {
+        display: grid;
+        gap: 2rem;
+    }
+
+    .class-card {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        position: relative;
+    }
+
+    .class-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #14b8a6, #0d9488);
+    }
+
+    .class-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(20, 184, 166, 0.2);
+        border-color: #14b8a6;
+    }
+
+    .class-header {
+        background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+        padding: 1.5rem 2rem;
+        border-bottom: 2px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .class-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #2d3748;
+        flex: 1;
+    }
+
+    .status-badge {
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-scheduled {
+        background: #dcfce7;
+        color: #10b981;
+    }
+
+    .status-completed {
+        background: #dbeafe;
+        color: #3b82f6;
+    }
+
+    .status-cancelled {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+
+    .class-body {
+        padding: 2rem;
+    }
+
+    .class-description {
+        color: #64748b;
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+
+    .class-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+        border-radius: 10px;
+    }
+
+    .detail-icon {
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(135deg, #14b8a6, #0d9488);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+    }
+
+    .detail-content {
+        flex: 1;
+    }
+
+    .detail-label {
+        font-size: 0.7rem;
+        color: #94a3b8;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+        color: #2d3748;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .meet-link-box {
+        padding: 12px;
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+    }
+
+    .meet-link {
+        color: #3b82f6;
+        font-weight: 600;
+        font-size: 0.9rem;
+        word-break: break-all;
+        text-decoration: none;
+    }
+
+    .meet-link:hover {
+        text-decoration: underline;
+    }
+
+    .class-footer {
+        padding: 1.5rem 2rem;
+        background: #f8f9fa;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-complete {
+        background: linear-gradient(135deg, #14b8a6, #0d9488);
+        color: white;
+        box-shadow: 0 3px 10px rgba(20, 184, 166, 0.3);
+    }
+
+    .btn-complete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(20, 184, 166, 0.4);
+        color: white;
+    }
+
+    .btn-schedule {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-schedule:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    .btn-attendance {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: white;
+        box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-attendance:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        color: white;
+    }
+
+    .btn-cancel {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: white;
+        box-shadow: 0 3px 10px rgba(251, 191, 36, 0.3);
+    }
+
+    .btn-cancel:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(251, 191, 36, 0.4);
+        color: white;
+    }
+
+    .btn-delete {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+        color: white;
+    }
+
+    .btn-done {
+        background: #cbd5e0;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 5rem 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .empty-state i {
+        font-size: 5rem;
+        color: #cbd5e0;
+        margin-bottom: 2rem;
+    }
+
+    .empty-state h3 {
+        color: #2d3748;
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .class-details {
+            grid-template-columns: 1fr;
+        }
+
+        .class-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .action-buttons {
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .action-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="classes-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>
+            <i class="fas fa-chalkboard-teacher"></i>
+            My Teaching Sessions
+        </h1>
+        <p>Create, schedule, and manage your live learning sessions</p>
+    </div>
+
+    <!-- Add Class Form -->
+    <div class="form-card">
+        <h2 class="form-title">
+            <i class="fas fa-plus-circle"></i>
+            Add New Session
+        </h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="title">
+                    <i class="fas fa-heading"></i>
+                    Session Title
+                </label>
+                <input
+                    type="text"
+                    name="title"
+                    id="title"
+                    placeholder="e.g., Introduction to Python Programming"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="description">
+                    <i class="fas fa-align-left"></i>
+                    Description
+                </label>
+                <textarea
+                    name="description"
+                    id="description"
+                    placeholder="Describe what students will learn in this session..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="session_date">
+                        <i class="fas fa-calendar-day"></i>
+                        Session Date
+                    </label>
+                    <input
+                        type="date"
+                        name="session_date"
+                        id="session_date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="start_time">
+                        <i class="fas fa-clock"></i>
+                        Start Time
+                    </label>
+                    <input
+                        type="time"
+                        name="start_time"
+                        id="start_time"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="end_time">
+                        <i class="fas fa-clock"></i>
+                        End Time
+                    </label>
+                    <input
+                        type="time"
+                        name="end_time"
+                        id="end_time"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="meet_link">
+                        <i class="fas fa-video"></i>
+                        Google Meet Link
+                    </label>
+                    <input
+                        type="url"
+                        name="meet_link"
+                        id="meet_link"
+                        placeholder="https://meet.google.com/xxx-xxxx-xxx"
+                        required
+                    >
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i>
+                Create Session
+            </button>
+        </form>
+    </div>
+
+    <!-- Classes List -->
+    <div class="classes-section">
+        <h2 class="section-title">
+            <i class="fas fa-list"></i>
+            Your Sessions
+        </h2>
+
+        {% if classes %}
+        <div class="classes-grid">
+            {% for cls in classes %}
+            <div class="class-card">
+                <div class="class-header">
+                    <div class="class-title">{{ cls.title }}</div>
+                    <span class="status-badge status-{{ cls.status|lower }}">
+                        <i class="fas fa-{% if cls.status == 'Scheduled' %}calendar-check{% elif cls.status == 'Completed' %}check-circle{% else %}times-circle{% endif %}"></i>
+                        {{ cls.status }}
+                    </span>
+                </div>
+
+                <div class="class-body">
+                    <div class="class-description">
+                        <i class="fas fa-quote-left" style="color: #14b8a6; margin-right: 8px;"></i>
+                        {{ cls.description }}
+                    </div>
+
+                    <div class="class-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">Date</div>
+                                <div class="detail-value">{{ cls.session_date|date:"M d, Y" }}</div>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">Time</div>
+                                <div class="detail-value">{{ cls.start_time }} - {{ cls.end_time }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meet-link-box">
+                        <div class="detail-label" style="margin-bottom: 8px;">
+                            <i class="fas fa-video"></i> Google Meet Link
+                        </div>
+                        <a href="{{ cls.meet_link }}" target="_blank" class="meet-link">
+                            {{ cls.meet_link }}
+                        </a>
+                    </div>
+                </div>
+
+                <div class="class-footer">
+                    <div class="action-buttons">
+                        {% if cls.status == 'Scheduled' %}
+                            <a href="{% url 'educator_complete_class' cls.id %}" class="action-btn btn-complete">
+                                <i class="fas fa-check"></i> Complete
+                            </a>
+                        {% elif cls.status == 'Completed' %}
+                            <button class="action-btn btn-done" disabled>
+                                <i class="fas fa-check-double"></i> Done
+                            </button>
+                            <a href="{% url 'educator_add_attendance' cls.id %}" class="action-btn btn-attendance">
+                                <i class="fas fa-user-check"></i> Attendance
+                            </a>
+                        {% else %}
+                            <a href="{% url 'educator_schedule_class' cls.id %}" class="action-btn btn-schedule">
+                                <i class="fas fa-calendar-plus"></i> Schedule
+                            </a>
+                        {% endif %}
+
+                        <a href="{% url 'educator_cancel_class' cls.id %}" class="action-btn btn-cancel">
+                            <i class="fas fa-ban"></i> Cancel
+                        </a>
+                        <a href="{% url 'educator_delete_class' cls.id %}"
+                           class="action-btn btn-delete"
+                           onclick="return confirm('Are you sure you want to delete this session? This action cannot be undone.');">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-chalkboard"></i>
+            <h3>No Sessions Yet</h3>
+            <p>You haven't created any teaching sessions yet. Use the form above to create your first session!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Disable past dates for session date
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById("session_date").setAttribute('min', today);
+</script>
+
+{% include 'public_footer.html' %}

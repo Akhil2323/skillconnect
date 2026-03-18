@@ -1,0 +1,455 @@
+{% include 'job_provider_header.html' %}
+
+<style>
+    /* Edit Profile Page Specific Styles */
+    .edit-page {
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .edit-page::before {
+        content: '';
+        position: absolute;
+        top: -20%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(246, 173, 85, 0.08) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .edit-page::after {
+        content: '';
+        position: absolute;
+        bottom: -20%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(45, 55, 72, 0.05) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .edit-container {
+        background: white;
+        padding: 3rem 2.5rem;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        animation: slideUp 0.6s ease-out;
+        border: 1px solid rgba(246, 173, 85, 0.1);
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .edit-header {
+        margin-bottom: 2rem;
+    }
+
+    .edit-header h1 {
+        color: #2d3748;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .edit-header h1 i {
+        color: #f6ad55;
+    }
+
+    .edit-header p {
+        color: #4a5568;
+        font-size: 1rem;
+    }
+
+    .alert-success {
+        background: #dcfce7;
+        color: #10b981;
+        border: none;
+        border-left: 4px solid #10b981;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .alert-success::before {
+        content: '\f058';
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        font-size: 1.2rem;
+    }
+
+    .edit-form {
+        text-align: left;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+        color: #2d3748;
+        font-size: 0.95rem;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+        outline: none;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    .form-group input:focus {
+        border-color: #f6ad55;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(246, 173, 85, 0.1);
+    }
+
+    .form-group input:hover {
+        border-color: #cbd5e0;
+    }
+
+    .form-group input.invalid {
+        border-color: #fc8181;
+        background: #fff5f5;
+    }
+
+    .error-message {
+        color: #e53e3e;
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        display: none;
+    }
+
+    .error-message.show {
+        display: block;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .submit-btn {
+        flex: 1;
+        background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        outline: none;
+        box-shadow: 0 4px 15px rgba(246, 173, 85, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(246, 173, 85, 0.4);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    .cancel-btn {
+        flex: 1;
+        background: white;
+        color: #64748b;
+        border: 2px solid #e2e8f0;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .cancel-btn:hover {
+        background: #2d3748;
+        color: white;
+        border-color: #2d3748;
+        transform: translateY(-2px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .edit-page {
+            padding: 2rem 1rem;
+        }
+
+        .edit-container {
+            padding: 2rem 1.5rem;
+        }
+
+        .edit-header h1 {
+            font-size: 1.6rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<!-- Edit Profile Section -->
+<div class="edit-page">
+    <div class="edit-container">
+        <div class="edit-header">
+            <h1>
+                <i class="fas fa-user-edit"></i>
+                Edit Profile
+            </h1>
+            <p>Update your job provider profile information</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="edit-form" id="editForm">
+            {% csrf_token %}
+
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ provider.name }}"
+                    required
+                    pattern="[A-Za-z\s]+"
+                    placeholder="Enter your full name"
+                >
+                <span class="error-message" id="nameError">Name must contain only alphabets</span>
+            </div>
+
+            <!-- Organization Name Field -->
+            <div class="form-group">
+                <label for="organization_name">Organization Name</label>
+                <input
+                    type="text"
+                    id="organization_name"
+                    name="organization_name"
+                    value="{{ provider.organization_name }}"
+                    required
+                    placeholder="Enter organization name"
+                >
+                <span class="error-message" id="organizationError"></span>
+            </div>
+
+            <!-- Email & Phone Row -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ provider.email }}"
+                        required
+                        placeholder="your@email.com"
+                    >
+                    <span class="error-message" id="emailError">Please enter a valid email address</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value="{{ provider.phone }}"
+                        required
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        placeholder="10 digit number"
+                    >
+                    <span class="error-message" id="phoneError">Phone number must be exactly 10 digits</span>
+                </div>
+            </div>
+
+            <!-- Location Field -->
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    value="{{ provider.location }}"
+                    required
+                    placeholder="City, State"
+                >
+                <span class="error-message" id="locationError"></span>
+            </div>
+
+            <!-- Button Group -->
+            <div class="button-group">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-save"></i>
+                    Update Profile
+                </button>
+                <a href="{% url 'job_provider_profile' %}" class="cancel-btn">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Form validation script
+    const form = document.getElementById('editForm');
+    const name = document.getElementById('name');
+    const organizationName = document.getElementById('organization_name');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const location = document.getElementById('location');
+
+    // Validation functions
+    function validateName() {
+        const nameError = document.getElementById('nameError');
+        const namePattern = /^[A-Za-z\s]+$/;
+        if (!namePattern.test(name.value)) {
+            name.classList.add('invalid');
+            nameError.classList.add('show');
+            return false;
+        } else {
+            name.classList.remove('invalid');
+            nameError.classList.remove('show');
+            return true;
+        }
+    }
+
+    function validateEmail() {
+        const emailError = document.getElementById('emailError');
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email.value)) {
+            email.classList.add('invalid');
+            emailError.classList.add('show');
+            return false;
+        } else {
+            email.classList.remove('invalid');
+            emailError.classList.remove('show');
+            return true;
+        }
+    }
+
+    function validatePhone() {
+        const phoneError = document.getElementById('phoneError');
+        const phonePattern = /^[0-9]{10}$/;
+        if (!phonePattern.test(phone.value)) {
+            phone.classList.add('invalid');
+            phoneError.classList.add('show');
+            return false;
+        } else {
+            phone.classList.remove('invalid');
+            phoneError.classList.remove('show');
+            return true;
+        }
+    }
+
+    // Real-time validation on input
+    name.addEventListener('input', validateName);
+    name.addEventListener('blur', validateName);
+
+    email.addEventListener('input', validateEmail);
+    email.addEventListener('blur', validateEmail);
+
+    phone.addEventListener('input', function() {
+        // Only allow numbers
+        this.value = this.value.replace(/[^0-9]/g, '');
+        validatePhone();
+    });
+    phone.addEventListener('blur', validatePhone);
+
+    // Form submission validation
+    form.addEventListener('submit', function(e) {
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isPhoneValid = validatePhone();
+
+        if (!isNameValid || !isEmailValid || !isPhoneValid) {
+            e.preventDefault();
+
+            // Scroll to first error
+            const firstError = document.querySelector('.invalid');
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstError.focus();
+            }
+        }
+    });
+
+    // Remove error styling on focus
+    [name, organizationName, email, phone, location].forEach(input => {
+        input.addEventListener('focus', function() {
+            this.classList.remove('invalid');
+        });
+    });
+</script>
+
+{% include 'public_footer.html' %}

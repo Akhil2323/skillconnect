@@ -1,0 +1,436 @@
+{% include 'firsthomeheader.html' %}
+
+<style>
+    /* Registration Page Specific Styles */
+    .register-page {
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .register-page::before {
+        content: '';
+        position: absolute;
+        top: -20%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(246, 173, 85, 0.08) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .register-page::after {
+        content: '';
+        position: absolute;
+        bottom: -20%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(45, 55, 72, 0.05) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .register-container {
+        background: white;
+        padding: 3rem 2.5rem;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        animation: slideUp 0.6s ease-out;
+        border: 1px solid rgba(246, 173, 85, 0.1);
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .register-header {
+        margin-bottom: 2rem;
+    }
+
+    .register-header h1 {
+        color: #2d3748;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .register-header p {
+        color: #4a5568;
+        font-size: 1rem;
+    }
+
+    .register-form {
+        text-align: left;
+    }
+
+    .form-group {
+        margin-bottom: 1.3rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #2d3748;
+        font-size: 0.9rem;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 0.85rem 1.1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+        outline: none;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    .form-group input:focus {
+        border-color: #f6ad55;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(246, 173, 85, 0.1);
+    }
+
+    .form-group input:hover {
+        border-color: #cbd5e0;
+    }
+
+    .form-group input.invalid {
+        border-color: #fc8181;
+        background: #fff5f5;
+    }
+
+    .error-message {
+        color: #e53e3e;
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        display: none;
+    }
+
+    .error-message.show {
+        display: block;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        width: 100%;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        outline: none;
+        box-shadow: 0 4px 15px rgba(246, 173, 85, 0.3);
+        margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(246, 173, 85, 0.4);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    .login-link {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e2e8f0;
+        text-align: center;
+        color: #4a5568;
+        font-size: 0.95rem;
+    }
+
+    .login-link a {
+        color: #f6ad55;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .login-link a:hover {
+        color: #ed8936;
+        text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .register-page {
+            padding: 2rem 1rem;
+        }
+
+        .register-container {
+            padding: 2rem 1.5rem;
+        }
+
+        .register-header h1 {
+            font-size: 1.6rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- Registration Section -->
+<div class="register-page">
+    <div class="register-container">
+        <div class="register-header">
+            <h1>Job Provider Registration</h1>
+            <p>Create your account to start posting job opportunities</p>
+        </div>
+
+        <form method="post" action="{% url 'job_provider_register' %}" class="register-form" id="registrationForm">
+            {% csrf_token %}
+
+            <!-- Username & Password Row -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        required
+                        placeholder="Choose username"
+                    >
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        minlength="6"
+                        placeholder="Min 6 characters"
+                    >
+                    <span class="error-message" id="passwordError">Password must be at least 6 characters</span>
+                </div>
+            </div>
+
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    pattern="[A-Za-z\s]+"
+                    placeholder="Enter your full name"
+                >
+                <span class="error-message" id="nameError">Name must contain only alphabets</span>
+            </div>
+
+            <!-- Organization Name Field -->
+            <div class="form-group">
+                <label for="organization_name">Organization Name</label>
+                <input
+                    type="text"
+                    id="organization_name"
+                    name="organization_name"
+                    required
+                    placeholder="Enter organization name"
+                >
+                <span class="error-message" id="organizationError"></span>
+            </div>
+
+            <!-- Email & Phone Row -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        placeholder="your@email.com"
+                    >
+                    <span class="error-message" id="emailError">Please enter a valid email address</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        required
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        placeholder="10 digit number"
+                    >
+                    <span class="error-message" id="phoneError">Phone number must be exactly 10 digits</span>
+                </div>
+            </div>
+
+            <!-- Location Field -->
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    required
+                    placeholder="City, State"
+                >
+                <span class="error-message" id="locationError"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">Create Account</button>
+
+            <!-- Login Link -->
+            <div class="login-link">
+                Already have an account? <a href="/login">Sign in here</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Form validation script
+    const form = document.getElementById('registrationForm');
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const name = document.getElementById('name');
+    const organizationName = document.getElementById('organization_name');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const location = document.getElementById('location');
+
+    // Validation functions
+    function validatePassword() {
+        const passwordError = document.getElementById('passwordError');
+        if (password.value.length < 6) {
+            password.classList.add('invalid');
+            passwordError.classList.add('show');
+            return false;
+        } else {
+            password.classList.remove('invalid');
+            passwordError.classList.remove('show');
+            return true;
+        }
+    }
+
+    function validateName() {
+        const nameError = document.getElementById('nameError');
+        const namePattern = /^[A-Za-z\s]+$/;
+        if (!namePattern.test(name.value)) {
+            name.classList.add('invalid');
+            nameError.classList.add('show');
+            return false;
+        } else {
+            name.classList.remove('invalid');
+            nameError.classList.remove('show');
+            return true;
+        }
+    }
+
+    function validateEmail() {
+        const emailError = document.getElementById('emailError');
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email.value)) {
+            email.classList.add('invalid');
+            emailError.classList.add('show');
+            return false;
+        } else {
+            email.classList.remove('invalid');
+            emailError.classList.remove('show');
+            return true;
+        }
+    }
+
+    function validatePhone() {
+        const phoneError = document.getElementById('phoneError');
+        const phonePattern = /^[0-9]{10}$/;
+        if (!phonePattern.test(phone.value)) {
+            phone.classList.add('invalid');
+            phoneError.classList.add('show');
+            return false;
+        } else {
+            phone.classList.remove('invalid');
+            phoneError.classList.remove('show');
+            return true;
+        }
+    }
+
+    // Real-time validation on input
+    password.addEventListener('input', validatePassword);
+    password.addEventListener('blur', validatePassword);
+
+    name.addEventListener('input', validateName);
+    name.addEventListener('blur', validateName);
+
+    email.addEventListener('input', validateEmail);
+    email.addEventListener('blur', validateEmail);
+
+    phone.addEventListener('input', function() {
+        // Only allow numbers
+        this.value = this.value.replace(/[^0-9]/g, '');
+        validatePhone();
+    });
+    phone.addEventListener('blur', validatePhone);
+
+    // Form submission validation
+    form.addEventListener('submit', function(e) {
+        const isPasswordValid = validatePassword();
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isPhoneValid = validatePhone();
+
+        if (!isPasswordValid || !isNameValid || !isEmailValid || !isPhoneValid) {
+            e.preventDefault();
+
+            // Scroll to first error
+            const firstError = document.querySelector('.invalid');
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstError.focus();
+            }
+        }
+        {{ messages }}
+    });
+
+    // Remove error styling on focus
+    [username, password, name, organizationName, email, phone, location].forEach(input => {
+        input.addEventListener('focus', function() {
+            this.classList.remove('invalid');
+        });
+    });
+</script>
+
+{% include 'firsthomefooter.html' %}

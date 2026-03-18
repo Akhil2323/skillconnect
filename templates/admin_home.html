@@ -1,0 +1,477 @@
+{% include 'admin_header.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+<!-- Main Content -->
+<main class="main-content">
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+        <div class="welcome-content">
+            <h1>Welcome to SkillConnect Admin Dashboard 👋</h1>
+            <p>Manage your job opportunities and learning sessions platform with ease. Monitor users, content, and community engagement all in one place.</p>
+        </div>
+        <div class="welcome-image">
+            <img src="./static/image_1/photo3.jpg" alt="Team collaboration">
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+
+
+    <!-- Platform Overview Cards -->
+    <div class="overview-grid">
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h5><i class="fas fa-briefcase"></i> Job Opportunities</h5>
+            </div>
+            <div class="card-body">
+                <div class="feature-content">
+                    <img src="./static/image_1/photo4.jpg">
+                    <div class="feature-text">
+                        <h6>Part-Time Job Marketplace</h6>
+                        <p>Connect job seekers with flexible part-time opportunities. Job providers can post openings filtered by location, skills, and availability. Perfect for students, homemakers, freelancers, and retired professionals seeking flexible work arrangements.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h5><i class="fas fa-graduation-cap"></i> Learning Sessions</h5>
+            </div>
+            <div class="card-body">
+                <div class="feature-content">
+                    <img src="./static/image_1/photo5.jpg" alt="Learning sessions">
+                    <div class="feature-text">
+                        <h6>Peer-to-Peer Education</h6>
+                        <p>Enable educators to share knowledge through live Google Meet sessions. Learners can join classes in languages, tech skills, arts, and more. Our platform facilitates community-driven learning with scheduling, registration, and feedback systems.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Platform Features -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h5><i class="fas fa-rocket"></i> Platform Features</h5>
+        </div>
+        <div class="card-body">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h6>Location-Based Matching</h6>
+                    <p>Smart filtering system connects users with opportunities in their local area for convenient access.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h6>Verified Community</h6>
+                    <p>All job providers and educators undergo verification to ensure a trusted and safe platform for everyone.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h6>Review System</h6>
+                    <p>Transparent feedback and rating system helps maintain quality and builds trust within the community.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h6>Real-Time Notifications</h6>
+                    <p>Instant updates for new jobs, session schedules, applications, and important platform activities.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h6>Flutter Mobile App</h6>
+                    <p>Native mobile application built with Flutter for seamless access on both iOS and Android devices.</p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h6>Google Meet Integration</h6>
+                    <p>Seamless video conferencing integration for live learning sessions and virtual interviews.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community Impact -->
+    <div class="impact-section">
+        <div class="impact-card">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop" alt="Community impact">
+            <div class="impact-content">
+                <h3>Building a Stronger Community</h3>
+                <p>SkillConnect empowers individuals to find flexible work and learn new skills through peer-to-peer education. Our platform serves students, homemakers, freelancers, and retired professionals, creating opportunities for economic growth and lifelong learning.</p>
+                <div class="impact-stats">
+                    <div class="impact-stat">
+                        <i class="fas fa-user-check"></i>
+                        <span>Verified users ensure safety and trust</span>
+                    </div>
+                    <div class="impact-stat">
+                        <i class="fas fa-handshake"></i>
+                        <span>Community-driven growth model</span>
+                    </div>
+                    <div class="impact-stat">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Real-time analytics and reporting</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<style>
+    /* Welcome Banner */
+    .welcome-banner {
+        background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 35px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        box-shadow: 0 8px 30px rgba(246, 173, 85, 0.3);
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .welcome-content h1 {
+        color: white;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .welcome-content p {
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .welcome-image img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+        margin-bottom: 35px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid #f1f5f9;
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-header {
+        margin-bottom: 18px;
+    }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-number {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #2d3748;
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        color: #64748b;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .stat-change {
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 20px;
+        display: inline-block;
+    }
+
+    .positive {
+        background: #dcfce7;
+        color: #10b981;
+    }
+
+    .negative {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+
+    /* Overview Grid */
+    .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 25px;
+        margin-bottom: 35px;
+    }
+
+    .dashboard-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid #f1f5f9;
+        overflow: hidden;
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        padding: 22px 28px;
+        border-bottom: 2px solid #f1f5f9;
+    }
+
+    .card-header h5 {
+        color: #2d3748;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.2rem;
+    }
+
+    .card-body {
+        padding: 28px;
+    }
+
+    .feature-content img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+
+    .feature-text h6 {
+        color: #2d3748;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+
+    .feature-text p {
+        color: #64748b;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        padding-top: 20px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .mini-stat {
+        text-align: center;
+    }
+
+    .mini-number {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #f6ad55;
+        margin-bottom: 5px;
+    }
+
+    .mini-label {
+        display: block;
+        font-size: 0.85rem;
+        color: #64748b;
+        font-weight: 600;
+    }
+
+    /* Features Grid */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .feature-box {
+        padding: 25px;
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        border-radius: 14px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-5px);
+        border-color: #f6ad55;
+        box-shadow: 0 8px 25px rgba(246, 173, 85, 0.15);
+    }
+
+    .feature-icon-box {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #f6ad55, #ed8936);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 15px rgba(246, 173, 85, 0.3);
+    }
+
+    .feature-box h6 {
+        color: #2d3748;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .feature-box p {
+        color: #64748b;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* Impact Section */
+    .impact-section {
+        margin-top: 35px;
+        animation: fadeInUp 1s ease forwards;
+    }
+
+    .impact-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+    }
+
+    .impact-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .impact-content {
+        padding: 40px;
+    }
+
+    .impact-content h3 {
+        color: #2d3748;
+        font-weight: 800;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+
+    .impact-content p {
+        color: #64748b;
+        line-height: 1.9;
+        font-size: 1.05rem;
+        margin-bottom: 25px;
+    }
+
+    .impact-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .impact-stat {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        border-radius: 10px;
+    }
+
+    .impact-stat i {
+        color: #f6ad55;
+        font-size: 1.2rem;
+    }
+
+    .impact-stat span {
+        color: #2d3748;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .welcome-banner {
+            grid-template-columns: 1fr;
+            padding: 30px 25px;
+        }
+
+        .welcome-content h1 {
+            font-size: 1.6rem;
+        }
+
+        .overview-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .impact-card {
+            grid-template-columns: 1fr;
+        }
+
+        .impact-content {
+            padding: 30px 25px;
+        }
+    }
+</style>
+
+

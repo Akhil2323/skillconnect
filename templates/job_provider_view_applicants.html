@@ -1,0 +1,694 @@
+{% include 'job_provider_header.html' %}
+{% load static %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        min-height: 100vh;
+    }
+
+    .applicants-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .page-header h1 i {
+        color: #f6ad55;
+    }
+
+    .page-header p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    .stats-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+        animation: fadeInUp 0.7s ease;
+    }
+
+    .stat-box {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid #f6ad55;
+        transition: all 0.3s ease;
+    }
+
+    .stat-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(246, 173, 85, 0.15);
+    }
+
+    .stat-box h6 {
+        color: #64748b;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .stat-box .stat-value {
+        color: #2d3748;
+        font-size: 2rem;
+        font-weight: 800;
+    }
+
+    .filter-bar {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        position: relative;
+        flex: 1;
+        min-width: 250px;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 10px 40px 10px 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    .search-box input:focus {
+        border-color: #f6ad55;
+        box-shadow: 0 0 0 3px rgba(246, 173, 85, 0.1);
+    }
+
+    .search-box i {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    .filter-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .filter-btn {
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+        background: white;
+        color: #64748b;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+    .filter-btn:hover {
+        border-color: #f6ad55;
+        color: #f6ad55;
+    }
+
+    .filter-btn.active {
+        background: linear-gradient(135deg, #f6ad55, #ed8936);
+        color: white;
+        border-color: #ed8936;
+    }
+
+    .applicants-grid {
+        display: grid;
+        gap: 2rem;
+    }
+
+    .applicant-card {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        position: relative;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .applicant-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #3b82f6, #2563eb);
+    }
+
+    .applicant-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(59, 130, 246, 0.2);
+        border-color: #3b82f6;
+    }
+
+    .applicant-header {
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        padding: 1.5rem 2rem;
+        border-bottom: 2px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .job-title-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2d3748;
+    }
+
+    .job-title-badge i {
+        color: #3b82f6;
+    }
+
+    .status-badge {
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-pending {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+    .status-approved {
+        background: #dcfce7;
+        color: #10b981;
+    }
+
+    .status-rejected {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+
+    .applicant-body {
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2rem;
+    }
+
+    .applicant-avatar {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 800;
+        flex-shrink: 0;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .applicant-info {
+        flex: 1;
+    }
+
+    .applicant-name {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #2d3748;
+        margin-bottom: 1rem;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+
+    .info-icon {
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+    }
+
+    .info-content {
+        flex: 1;
+    }
+
+    .info-label {
+        font-size: 0.7rem;
+        color: #94a3b8;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-value {
+        color: #2d3748;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .skills-section {
+        margin-top: 1rem;
+        padding: 15px;
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        border-radius: 12px;
+        border-left: 4px solid #3b82f6;
+    }
+
+    .skills-label {
+        font-size: 0.75rem;
+        color: #3b82f6;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .skills-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .skill-tag {
+        padding: 6px 14px;
+        background: white;
+        color: #3b82f6;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border: 1px solid #3b82f6;
+    }
+
+    .applicant-footer {
+        padding: 1.5rem 2rem;
+        background: #f8f9fa;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .footer-info {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    .applied-date {
+        color: #64748b;
+        font-size: 0.9rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .applied-date i {
+        color: #3b82f6;
+    }
+
+    .resume-link {
+        padding: 8px 16px;
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: white;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+    }
+
+    .resume-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        color: white;
+    }
+
+    .no-resume {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        font-style: italic;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .action-btn {
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-approve {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-approve:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    .btn-reject {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-reject:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+        color: white;
+    }
+
+    .status-label {
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 5rem 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .empty-state i {
+        font-size: 5rem;
+        color: #cbd5e0;
+        margin-bottom: 2rem;
+    }
+
+    .empty-state h3 {
+        color: #2d3748;
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .applicant-body {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .applicant-avatar {
+            margin: 0 auto;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .footer-info {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .action-buttons {
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .action-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="applicants-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>
+            <i class="fas fa-users"></i>
+            Job Applicants
+        </h1>
+        <p>Review and manage applications for your job postings</p>
+    </div>
+
+
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by name, email, skills..." onkeyup="filterCards()">
+            <i class="fas fa-search"></i>
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterStatus('all')">All</button>
+            <button class="filter-btn" onclick="filterStatus('pending')">Pending</button>
+            <button class="filter-btn" onclick="filterStatus('approved')">Approved</button>
+            <button class="filter-btn" onclick="filterStatus('rejected')">Rejected</button>
+        </div>
+    </div>
+
+    <!-- Applicants Grid -->
+    {% if applications %}
+    <div class="applicants-grid">
+        {% for app in applications %}
+        <div class="applicant-card" data-status="{{ app.status }}" data-search="{{ app.job_seeker.first_name|lower }} {{ app.job_seeker.last_name|lower }} {{ app.job_seeker.email|lower }} {{ app.job_seeker.skills|lower }} {{ app.job.title|lower }}">
+            <div class="applicant-header">
+                <div class="job-title-badge">
+                    <i class="fas fa-briefcase"></i>
+                    {{ app.job.title }}
+                </div>
+                <span class="status-badge status-{{ app.status }}">
+                    <i class="fas fa-{% if app.status == 'pending' %}clock{% elif app.status == 'approved' %}check-circle{% else %}times-circle{% endif %}"></i>
+                    {{ app.status|title }}
+                </span>
+            </div>
+
+            <div class="applicant-body">
+                <div class="applicant-avatar">
+                    {{ app.job_seeker.first_name|first|upper }}{{ app.job_seeker.last_name|first|upper }}
+                </div>
+
+                <div class="applicant-info">
+                    <div class="applicant-name">
+                        {{ app.job_seeker.first_name }} {{ app.job_seeker.last_name }}
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Email</div>
+                                <div class="info-value">{{ app.job_seeker.email }}</div>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Phone</div>
+                                <div class="info-value">{{ app.job_seeker.phone }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skills-section">
+                        <div class="skills-label">
+                            <i class="fas fa-star"></i> Skills
+                        </div>
+                        <div class="skills-tags">
+                            {% for skill in app.job_seeker.skills.split %}
+                            <span class="skill-tag">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="applicant-footer">
+                <div class="footer-info">
+                    <div class="applied-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        Applied on {{ app.application_date }}
+                    </div>
+                    {% if app.image_resume %}
+                    <a href="{{ app.image_resume}}" target="_blank" class="resume-link">
+                        <i class="fas fa-file-pdf"></i>
+                        View Resume
+                    </a>
+                    {% else %}
+                    <span class="no-resume">
+                        <i class="fas fa-file-slash"></i> No resume uploaded
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="action-buttons">
+                    {% if app.status == 'pending' %}
+                    <a href="{% url 'Job_provider_accept_job_request' app.id %}" class="action-btn btn-approve">
+                        <i class="fas fa-check"></i> Approve
+                    </a>
+                    <a href="{% url 'Job_provider_reject_job_request' app.id %}" class="action-btn btn-reject">
+                        <i class="fas fa-times"></i> Reject
+                    </a>
+                    {% elif app.status == 'approved' %}
+                    <span class="status-label" style="background: #dcfce7; color: #10b981;">
+                        <i class="fas fa-check-circle"></i> Approved
+                    </span>
+                    {% elif app.status == 'rejected' %}
+                    <span class="status-label" style="background: #fee2e2; color: #ef4444;">
+                        <i class="fas fa-times-circle"></i> Rejected
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-user-slash"></i>
+        <h3>No Applications Yet</h3>
+        <p>You haven't received any job applications. Applications will appear here once candidates start applying to your posted jobs.</p>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function filterStatus(status) {
+        const cards = document.querySelectorAll('.applicant-card');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        cards.forEach(card => {
+            if (status === 'all' || card.dataset.status === status) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function filterCards() {
+        const input = document.getElementById('searchInput');
+        const filter = input.value.toLowerCase();
+        const cards = document.querySelectorAll('.applicant-card');
+
+        cards.forEach(card => {
+            const searchText = card.dataset.search;
+            if (searchText.includes(filter)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+{% include 'public_footer.html'%}

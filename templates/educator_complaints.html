@@ -1,0 +1,442 @@
+{% include 'educator_header.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        min-height: 100vh;
+    }
+
+    .complaints-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .page-header h1 i {
+        color: #14b8a6;
+    }
+
+    .page-header p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        margin-bottom: 3rem;
+        animation: fadeInUp 0.7s ease;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .form-card:hover {
+        border-color: #14b8a6;
+        box-shadow: 0 8px 30px rgba(20, 184, 166, 0.15);
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-title i {
+        color: #14b8a6;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+        color: #2d3748;
+        font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+        outline: none;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .form-group textarea:focus {
+        border-color: #14b8a6;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+    }
+
+    .submit-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px rgba(20, 184, 166, 0.4);
+    }
+
+    .complaints-section {
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 2rem;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .section-title i {
+        color: #14b8a6;
+    }
+
+    .complaints-grid {
+        display: grid;
+        gap: 2rem;
+    }
+
+    .complaint-card {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        position: relative;
+    }
+
+    .complaint-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #ef4444, #dc2626);
+    }
+
+    .complaint-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(239, 68, 68, 0.2);
+        border-color: #ef4444;
+    }
+
+    .complaint-header {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        padding: 1.5rem 2rem;
+        border-bottom: 2px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .complaint-date {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #dc2626;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .reply-status {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-pending {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+    .status-replied {
+        background: #dcfce7;
+        color: #10b981;
+    }
+
+    .complaint-body {
+        padding: 2rem;
+    }
+
+    .complaint-text-box {
+        padding: 1.5rem;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border-left: 4px solid #ef4444;
+        margin-bottom: 1.5rem;
+    }
+
+    .complaint-label {
+        font-size: 0.75rem;
+        color: #94a3b8;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .complaint-text {
+        color: #2d3748;
+        font-size: 1rem;
+        line-height: 1.7;
+        font-weight: 500;
+    }
+
+    .reply-box {
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        border-radius: 12px;
+        border-left: 4px solid #10b981;
+    }
+
+    .reply-label {
+        font-size: 0.75rem;
+        color: #059669;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .reply-text {
+        color: #065f46;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+
+    .no-reply {
+        color: #94a3b8;
+        font-style: italic;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: #cbd5e0;
+        margin-bottom: 1.5rem;
+    }
+
+    .empty-state h3 {
+        color: #2d3748;
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        font-size: 1rem;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .complaints-container {
+            padding: 2rem 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+        }
+
+        .form-card {
+            padding: 2rem 1.5rem;
+        }
+
+        .complaint-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+    }
+</style>
+
+<div class="complaints-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>
+            <i class="fas fa-comment-medical"></i>
+            Support & Complaints
+        </h1>
+        <p>Submit your concerns and track responses from our support team</p>
+    </div>
+
+    <!-- Complaint Form -->
+    <div class="form-card">
+        <h2 class="form-title">
+            <i class="fas fa-pen"></i>
+            Submit New Complaint
+        </h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="complaint">
+                    <i class="fas fa-comment-dots"></i>
+                    Describe Your Issue
+                </label>
+                <textarea
+                    name="complaint"
+                    id="complaint"
+                    placeholder="Please describe your complaint or concern in detail. Our support team will respond as soon as possible..."
+                    required
+                ></textarea>
+            </div>
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i>
+                Submit Complaint
+            </button>
+        </form>
+    </div>
+
+    <!-- Complaints History -->
+    <div class="complaints-section">
+        <h2 class="section-title">
+            <i class="fas fa-history"></i>
+            Your Complaint History
+        </h2>
+
+        {% if complaints %}
+        <div class="complaints-grid">
+            {% for c in complaints %}
+            <div class="complaint-card">
+                <div class="complaint-header">
+                    <div class="complaint-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        {{ c.date|date:"M d, Y - h:i A" }}
+                    </div>
+                    {% if c.reply %}
+                    <span class="reply-status status-replied">
+                        <i class="fas fa-check-circle"></i>
+                        Replied
+                    </span>
+                    {% else %}
+                    <span class="reply-status status-pending">
+                        <i class="fas fa-clock"></i>
+                        Pending
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="complaint-body">
+                    <div class="complaint-text-box">
+                        <div class="complaint-label">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Your Complaint
+                        </div>
+                        <div class="complaint-text">{{ c.complaint_text }}</div>
+                    </div>
+
+                    {% if c.reply %}
+                    <div class="reply-box">
+                        <div class="reply-label">
+                            <i class="fas fa-reply"></i>
+                            Admin Response
+                        </div>
+                        <div class="reply-text">{{ c.reply }}</div>
+                    </div>
+                    {% else %}
+                    <div class="no-reply">
+                        <i class="fas fa-hourglass-half"></i>
+                        Waiting for admin response...
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-clipboard-list"></i>
+            <h3>No Complaints Yet</h3>
+            <p>You haven't submitted any complaints. Use the form above if you need assistance.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% include 'public_footer.html' %}

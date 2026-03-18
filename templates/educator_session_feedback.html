@@ -1,0 +1,308 @@
+{% include 'educator_header.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #fef5e7 0%, #fdf2e9 100%);
+        min-height: 100vh;
+    }
+
+    .feedback-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .page-header h1 i {
+        color: #14b8a6;
+    }
+
+    .page-header p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    .stats-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+        animation: fadeInUp 0.7s ease;
+    }
+
+    .stat-box {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid #14b8a6;
+        transition: all 0.3s ease;
+    }
+
+    .stat-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(20, 184, 166, 0.15);
+    }
+
+    .stat-box h6 {
+        color: #64748b;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .stat-box .stat-value {
+        color: #2d3748;
+        font-size: 2rem;
+        font-weight: 800;
+    }
+
+    .feedbacks-grid {
+        display: grid;
+        gap: 2rem;
+    }
+
+    .feedback-card {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .feedback-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #14b8a6, #0d9488);
+    }
+
+    .feedback-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(20, 184, 166, 0.2);
+        border-color: #14b8a6;
+    }
+
+    .feedback-header {
+        background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+        padding: 1.5rem 2rem;
+        border-bottom: 2px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .session-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #2d3748;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .session-title i {
+        color: #14b8a6;
+        font-size: 1.2rem;
+    }
+
+    .feedback-meta {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #64748b;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .meta-item i {
+        color: #14b8a6;
+    }
+
+    .feedback-body {
+        padding: 2rem;
+    }
+
+    .feedback-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #14b8a6, #0d9488);
+        color: white;
+        border-radius: 50%;
+        font-weight: 800;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+    }
+
+    .feedback-text {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border-left: 4px solid #14b8a6;
+    }
+
+    .feedback-text p {
+        color: #2d3748;
+        line-height: 1.8;
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    .feedback-rating {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .star {
+        color: #fbbf24;
+        font-size: 1.2rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 5rem 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .empty-state i {
+        font-size: 5rem;
+        color: #cbd5e0;
+        margin-bottom: 2rem;
+    }
+
+    .empty-state h3 {
+        color: #2d3748;
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .page-header h1 {
+            font-size: 2rem;
+        }
+
+        .feedback-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .feedback-meta {
+            width: 100%;
+            justify-content: flex-start;
+        }
+    }
+</style>
+
+<div class="feedback-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>
+            <i class="fas fa-comment-dots"></i>
+            Session Feedbacks
+        </h1>
+        <p>View feedback and reviews from learners on your teaching sessions</p>
+    </div>
+
+
+    <!-- Feedbacks Grid -->
+    {% if feedbacks %}
+    <div class="feedbacks-grid">
+        {% for feedback in feedbacks %}
+        <div class="feedback-card">
+            <div class="feedback-header">
+                <div class="session-title">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    {{ feedback.educator_session.title }}
+                </div>
+                <div class="feedback-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-calendar"></i>
+                        {{ feedback.created_date}}
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="feedback-body">
+                <div class="feedback-number">
+                    {{ forloop.counter }}
+                </div>
+
+                <div class="feedback-text">
+                    <p>{{ feedback.feedback_text }}</p>
+                </div>
+
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <h3>No Feedback Yet</h3>
+        <p>You haven't received any feedback on your teaching sessions yet.<br>Feedback will appear here once learners submit their reviews.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% include 'public_footer.html' %}
